@@ -13,3 +13,15 @@ edge copies correctly.
   what would land on the clipboard.
 
 egui/eframe 0.38 from crates.io, no patches, no fork.
+
+## Checking against egui main
+
+Per the egui issue template, the bug was confirmed on main as well. Main's
+workspace version is 0.38.0, so the template's patch works as-is:
+
+    [patch.crates-io]
+    egui = { git = "https://github.com/emilk/egui", branch = "main" }
+    eframe = { git = "https://github.com/emilk/egui", branch = "main" }
+
+Result at 2026-12-10, main @ 92ccb0e (2026-12-08): the gesture copies
+"State of the tree: commits b37cc68 " — the bug is present on main.
